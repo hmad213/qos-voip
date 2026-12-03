@@ -1,15 +1,3 @@
-# contains the base class for the buffer
-# contains the base class for the buffer
-#
-# Packets are pushed in the order they arrive and popped on the playout clock.
-# Slot n (the n-th 20 ms frame) is due at
-#     _base_time + (n - _base_seq) * frame_time
-# where _base_time is the arrival time of the first packet plus the buffer delay.
-# pop(now) hands back one Slot per call once it is due: the payload if the packet arrived
-# in time, otherwise lost=True (the PLC fills that slot). After the stream has ended pop()
-# keeps reporting empty slots, so the caller has to stop at BYE.
-#
-# Subclasses: FixedJitterBuffer (constant delay) and AdaptiveJitterBuffer (uses _observe).
 from dataclasses import dataclass
 from typing import Optional
 
@@ -51,7 +39,6 @@ class JitterBuffer:
         self.late = 0                                   # arrived after their slot was gone
         self.duplicates = 0
 
-    # ---- numbers ----
     @property
     def delay_ms(self) -> float:
         return self.delay * 1000
@@ -77,7 +64,7 @@ class JitterBuffer:
             return None
         return self._playout_time(self._next)
 
-    # ---- sequence number unwrapping ----
+    # sequence number unwrapping 
     def _extend(self, seq: int) -> int:
         if self._max_ext is None:
             self._max_ext = seq
@@ -92,7 +79,6 @@ class JitterBuffer:
         # hook for the adaptive buffer: called for every packet that is not a duplicate
         pass
 
-    # ---- in and out ----
     def push(self, packet, arrival_time: float) -> str:
         ext = self._extend(packet.sequence_number)
         if ext in self._seen:
@@ -110,7 +96,7 @@ class JitterBuffer:
         self._seen.add(ext)
         self._observe(ext, arrival_time)
 
-        if ext < self._next:                            # its slot was already played or skipped
+        if ext < self._next:                           
             self.late += 1
             return LATE
         self._slots[ext] = packet.payload

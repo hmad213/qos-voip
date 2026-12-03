@@ -1,6 +1,4 @@
-# Audio output: writes the frames that were actually played to an 8 kHz, mono, 16-bit WAV.
-# Write every slot, concealed and silent ones included, so the output has the same length
-# as the input and the gaps fall in the right places.
+# translates np array to wav file
 import wave
 
 import numpy as np

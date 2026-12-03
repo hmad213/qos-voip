@@ -1,15 +1,3 @@
-# Receives packets, stamps an arrival time, parses the header and hands the packet to the jitter buffer
-#
-# Two things run side by side on the event loop:
-#   - RtpReceiver.on_datagram (called by the DatagramProtocol): stamps time.time() on receipt,
-#     unpacks, pushes into the jitter buffer, updates StreamStats and the CSV logger
-#   - the playout task: waits for the next slot to be due, pops it, decodes (or conceals) and
-#     writes 160 samples to the WAV sink
-# While packets keep arriving (one within the last STREAM_GAP seconds) every slot is played on
-# its deadline: a packet that has not arrived by then is concealed, and counted late if it
-# shows up afterwards. Once nothing has arrived for STREAM_GAP seconds, or stop() is called,
-# playout ends at the highest sequence number that arrived, so the silence after the last
-# packet is not counted as loss.
 import asyncio
 import time
 
@@ -38,7 +26,6 @@ class _RtpProtocol(asyncio.DatagramProtocol):
 
 
 class RtpReceiver:
-    """The receiver owns the sink and the logger: stop() flushes and closes both."""
 
     def __init__(self, jitter: JitterBuffer, stats: StreamStats = None, sink=None, logger=None,
                  concealer: LossConcealer = None, local_ip: str = "0.0.0.0",

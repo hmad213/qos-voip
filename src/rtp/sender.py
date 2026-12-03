@@ -1,8 +1,3 @@
-# runs the sending loop. Send data according to fixed times
-#
-# Frame n is due at  start + n * 20 ms  (absolute deadlines). The loop yields via asyncio
-# until 1.5 ms before the deadline, then finishes with a short perf_counter spin without
-# starving the receiver process on single-vCPU VMs.
 import asyncio
 import random
 import time

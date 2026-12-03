@@ -1,13 +1,3 @@
-# adaptive buffer. changes the delay based on certain measures,
-
-# adaptive buffer. changes the delay based on certain measures
-#
-# Measures: RFC 3550 style interarrival jitter (smoothed with 1/16) and late packets.
-#   - a late packet raises the delay by one frame at once
-#   - every adapt_interval seconds the delay is moved towards  jitter_multiplier * jitter
-#     (rounded up to whole frames): up straight away, down only one frame per interval
-# Changing the delay shifts the playout clock, so a raise leaves one slot of silence
-# (the PLC fills it) and a cut makes the next frames come out a little early.
 import math
 
 from src.jitter.base import JitterBuffer, LATE

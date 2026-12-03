@@ -1,6 +1,4 @@
 # fixed buffer of 40/80/120 ms
-
-# fixed buffer of 40/80/120 ms
 from src.jitter.base import JitterBuffer
 
 FIXED_DELAYS_MS = (40, 80, 120)

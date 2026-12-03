@@ -1,10 +1,3 @@
-# Caller: signaling client + RTP sender + RTCP listener.
-#
-#   python -m apps.run_caller --peer 10.0.2.2 --wav samples/speech_8k.wav --out-prefix results/run1
-#
-# Files written (prefix defaults to results/<call_id>):
-#   <prefix>_sender.json   frames sent, late sends, last RTCP report from the callee
-#   <prefix>_sender.csv    (seq, send time) per packet, if the sender keeps a send_log
 import argparse
 import asyncio
 import csv

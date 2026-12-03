@@ -1,5 +1,5 @@
-"""Post-call trace analyzer: sorts CSV by ext_seq, accounts for trailing loss,
-recounts late loss from arrival timestamps for any jitter buffer, and computes MOS."""
+# Post-call trace analyzer: sorts CSV by ext_seq, accounts for trailing loss,
+# recounts late loss from arrival timestamps for any jitter buffer, and computes MOS."""
 import argparse
 import csv
 import json
@@ -27,7 +27,7 @@ def load_and_sort_csv(csv_path: str, write_back: bool = True) -> List[dict]:
 
 
 def recount_late(arrived_rows: List[dict], buffer_ms: float) -> int:
-    """Replay arriving packets against JitterBuffer's anchor rule for buffer_ms."""
+    # Replay arriving packets against JitterBuffer's anchor rule for buffer_ms.
     if not arrived_rows:
         return 0
     delay_s = buffer_ms / 1000.0

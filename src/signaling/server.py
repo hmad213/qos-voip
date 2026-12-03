@@ -1,10 +1,3 @@
-# Callee signaling: listens for INVITE, validates it, replies ACCEPT/REJECT, waits for BYE.
-#
-# The media side is attached with configure():
-#   start(info)  awaited BEFORE the ACCEPT is sent, so the UDP receiver is already open when the
-#                caller starts sending. If it raises, the call is rejected.
-#   end(info)    awaited when the call ends (BYE, disconnect or error), if start() succeeded.
-# info = {"call_id", "peer_ip", "peer_rtp_port", "local_rtp_port"}
 import asyncio
 from src.signaling.messages import (
     encode, decode, Reject, Accept, Bye, Invite, ProtocolError

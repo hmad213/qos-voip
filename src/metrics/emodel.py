@@ -1,4 +1,3 @@
-"""ITU-T G.107 / G.113 simplified E-model (R-factor and MOS) for G.711 with PLC."""
 from dataclasses import dataclass
 
 R0_G711 = 93.2

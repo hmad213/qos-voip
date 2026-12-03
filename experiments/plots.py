@@ -1,4 +1,4 @@
-"""Generate project plots from results/matrix/summary.json."""
+# Generate project plots with matplot from results/matrix/summary.json.
 import argparse
 import json
 import os

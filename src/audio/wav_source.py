@@ -1,7 +1,4 @@
-# Audio input: reads an 8 kHz, mono, 16-bit WAV and yields 160-sample (20 ms) frames.
-#
-# Convert your audio once, outside Python, so every run uses identical samples:
-#   ffmpeg -i input.mp3 -ar 8000 -ac 1 -sample_fmt s16 samples/speech_8k.wav
+# converts wav file as np array
 import sys
 import wave
 
@@ -15,7 +12,6 @@ class WavFormatError(Exception):
 
 
 def read_wav(path: str) -> np.ndarray:
-    """Return the whole file as an int16 array, after checking the format."""
     try:
         with wave.open(path, "rb") as w:
             channels, width, rate = w.getnchannels(), w.getsampwidth(), w.getframerate()
@@ -32,7 +28,6 @@ def read_wav(path: str) -> np.ndarray:
 
 
 def frames(path: str):
-    """Yield consecutive 160-sample int16 frames; the last one is padded with zeros."""
     samples = read_wav(path)
     for start in range(0, len(samples), SAMPLES_PER_FRAME):
         frame = samples[start:start + SAMPLES_PER_FRAME]

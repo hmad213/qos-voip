@@ -1,4 +1,4 @@
-"""Automated VoIP experiment runner across netem impairment and DSCP congestion matrices."""
+# Automated experiment runner across netem impairment and DSCP congestion matrices.
 import argparse
 import csv
 import json

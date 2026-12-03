@@ -1,8 +1,3 @@
-# provides a receiver report
-
-# provides a receiver report. RFC 3550 receiver report (PT 201, one report block, 32 bytes)
-# sent over UDP on RTP_PORT + 1, so Wireshark decodes it as RTCP. LSR/DLSR are left at 0
-# (there are no sender reports, so no round trip time).
 import asyncio
 import struct
 import time
@@ -73,7 +68,6 @@ def unpack(data: bytes) -> ReceiverReport:
 
 
 class ReceiverReporter:
-    """Callee side. Run run() as a task next to the RTP receiver, cancel it at BYE."""
 
     def __init__(self, stats: StreamStats, reporter_ssrc: int, source_ssrc: int,
                  peer_ip: str, peer_port: int = RTCP_PORT, interval: float = RTCP_INTERVAL):

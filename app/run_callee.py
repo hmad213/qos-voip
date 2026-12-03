@@ -1,11 +1,3 @@
-# Callee: signaling server + RTP receiver + RTCP receiver reports. One call at a time.
-#
-#   python -m apps.run_callee --buffer fixed:80 --out-prefix results/run1 --once
-#
-# Files written per call (prefix defaults to results/<call_id>):
-#   <prefix>_received.wav   what was played, concealed slots included
-#   <prefix>_receiver.csv   one row per packet, plus a row for every lost sequence number
-#   <prefix>_receiver.json  the summary (loss, late, jitter, one-way delay, ...)
 import argparse
 import asyncio
 import json
@@ -24,7 +16,7 @@ from src.signaling import server
 
 
 def buffer_factory(text: str):
-    """'fixed:80' or 'adaptive' or 'adaptive:80' -> a function that builds a fresh buffer."""
+    # <type>:<delay>
     kind, _, value = text.partition(":")
     try:
         ms = float(value) if value else None

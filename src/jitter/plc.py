@@ -5,13 +5,10 @@ from src.config import SAMPLES_PER_FRAME
 
 
 class LossConcealer:
-    """
-    good(pcm)    call for every frame that was decoded from a real packet
-    conceal()    call when the jitter buffer hands back a slot with no payload
 
-    The n-th lost frame in a row is the last good frame times attenuation ** (n - 1),
-    and after mute_after lost frames in a row the output is silence.
-    """
+    # good(pcm)    call for every frame that was decoded from a real packet
+    # conceal()    call when the jitter buffer hands back a slot with no payload
+
 
     def __init__(self, attenuation: float = 0.7, mute_after: int = 8,
                  frame_samples: int = SAMPLES_PER_FRAME):
